@@ -1,0 +1,24 @@
+{
+  "name": "Tempus - Recordatorios Inteligentes",
+  "short_name": "Tempus",
+  "description": "Una aplicación de recordatorios moderna con diseño glassmorphism y notificaciones sonoras.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0c16",
+  "theme_color": "#7c4dff",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Una aplicación web de recordatorios moderna, limpia y responsiva para gestionar tus tareas agendadas.">
+    <title>Tempus - Recordatorios Inteligentes</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet & Manifest -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-area">
+                    <svg class="app-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <h1>Tempus</h1>
+                </div>
+                <div class="time-display" id="live-clock">--:--:--</div>
+            </div>
+            <p class="header-date" id="live-date">Cargando fecha...</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <section class="reminders-section">
+                <div class="section-header">
+                    <h2>Tus Recordatorios</h2>
+                    <span class="badge" id="reminder-count">0 agendados</span>
+                </div>
+
+                <!-- Reminders List -->
+                <div class="reminders-list" id="reminders-container">
+                    <!-- Empty State (Shown by default when no items exist) -->
+                    <div class="empty-state" id="empty-state">
+                        <div class="empty-icon-container">
+                            <svg class="empty-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                                <circle cx="12" cy="16" r="2"></circle>
+                            </svg>
+                        </div>
+                        <h3>¡Todo al día!</h3>
+                        <p>No tienes recordatorios agendados. Haz clic en el botón de abajo para agregar uno.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Floating Action Button (FAB) -->
+        <button class="fab-btn" id="open-modal-btn" aria-label="Agregar recordatorio" title="Agregar recordatorio">
+            <svg class="fab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+        </button>
+
+        <!-- Modal Overlay -->
+        <div class="modal-overlay" id="add-reminder-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">Nuevo Recordatorio</h3>
+                    <button class="close-modal-btn" id="close-modal-x" aria-label="Cerrar modal">&times;</button>
+                </div>
+                <form id="reminder-form">
+                    <div class="form-group">
+                        <label for="reminder-name">Nombre del Recordatorio</label>
+                        <input type="text" id="reminder-name" placeholder="Ej. Tomar medicamentos, Reunión..." required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="reminder-date">Fecha y Hora</label>
+                        <input type="datetime-local" id="reminder-date" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="close-modal-btn">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" id="save-reminder-btn">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Alert Notification Toast (Floating overlay) -->
+        <div class="toast-container" id="toast-container"></div>
+    </div>
+
+    <!-- Script File -->
+    <script src="app.js"></script>
+</body>
+</html>
